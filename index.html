@@ -486,6 +486,23 @@ header .hamburger {
   header.is-hidden {
     transform: translateY(-100%);
   }
+            header nav,
+  header .nav-menu,
+  header .mobile-menu {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--bg-header, rgba(1, 9, 24, 0.96));
+    border: none;
+    box-shadow: none;
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  header nav a,
+  header .nav-menu a,
+  header .mobile-menu a {
+    text-align: right;
+  }
 }
     </style>
 <style id="iadk-fast-render">
