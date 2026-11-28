@@ -488,20 +488,24 @@ header .hamburger {
   }
             header nav,
   header .nav-menu,
-  header .mobile-menu {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: var(--bg-header, rgba(1, 9, 24, 0.96));
-    border: none;
-    box-shadow: none;
-    text-align: right;
-    align-items: flex-end;
+  header .mobile-menu,
+  [id*="mobile-menu"],
+  [class*="mobile-menu"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--bg-header, #010918) !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-align: right !important;
+    align-items: flex-end !important;
   }
 
   header nav a,
   header .nav-menu a,
-  header .mobile-menu a {
-    text-align: right;
+  header .mobile-menu a,
+  [id*="mobile-menu"] a,
+  [class*="mobile-menu"] a {
+    text-align: right !important;
   }
 }
     </style>
