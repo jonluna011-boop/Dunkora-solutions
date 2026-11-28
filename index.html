@@ -459,6 +459,147 @@
             cursor: default;
         }
     </style>
+<style id="iadk-fast-render">
+  section:not(:first-of-type), footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
+</style>
+<script id="iadk-tab-favicon">
+(function () {
+  function setFaviconDirect() {
+    var links = document.querySelectorAll("link[rel~='icon'], link[rel='shortcut icon'], link[rel='apple-touch-icon']");
+    links.forEach(function (el) { el.remove(); });
+    var link = document.createElement("link");
+    link.rel = "icon";
+    link.type = "image/jpeg";
+    link.href = "./dunkora.jpg?v=dk2";
+    document.head.appendChild(link);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setFaviconDirect);
+  } else {
+    setFaviconDirect();
+  }
+})();
+</script>
+<style id="iadk-mobile-pro-style">
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (max-width: 768px) {
+    header, header > div, nav, nav > div {
+      max-width: 100%;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .iadk-brand-circle-badge,
+    .iadk-panel-circle-logo,
+    .iadk-login-circle-logo {
+      width: 36px !important;
+      height: 36px !important;
+      min-width: 36px !important;
+      min-height: 36px !important;
+    }
+
+    #ia-dunkora-fab {
+      right: 14px !important;
+      bottom: 14px !important;
+    }
+
+    #ia-dunkora-drawer {
+      width: calc(100vw - 24px) !important;
+      max-width: 420px !important;
+      height: min(560px, calc(100dvh - 88px)) !important;
+      right: 12px !important;
+      bottom: 12px !important;
+      border-radius: 22px !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    header button, header a[role="button"], nav button {
+      font-size: 12px !important;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+    }
+
+    #ia-dunkora-drawer {
+      width: calc(100vw - 16px) !important;
+      height: min(540px, calc(100dvh - 76px)) !important;
+      right: 8px !important;
+      bottom: 8px !important;
+    }
+  }
+</style>
+<style id="iadk-anti-flash-style">
+  html.iadk-prepaint body {
+    opacity: 0 !important;
+  }
+  body.iadk-ready {
+    opacity: 1 !important;
+    transition: opacity 0.14s ease !important;
+  }
+</style>
+<script id="iadk-anti-flash-early">
+(function () {
+  document.documentElement.classList.add("iadk-prepaint");
+
+  function positionMusicImmediate() {
+    var themeBtn = Array.from(document.querySelectorAll("header button, nav button, a, div, span")).find(
+      function (el) { return el.children.length === 0 && /tema\s*blanco/i.test((el.textContent || "").trim()); }
+    );
+    var themeContainer = themeBtn ? (themeBtn.closest("button, a") || themeBtn) : null;
+    var musicBtn = Array.from(document.querySelectorAll("button, [role='button']")).find(
+      function (el) { return /m[úu]sica/i.test((el.textContent || "").trim()) && !el.closest("#ia-dunkora-drawer"); }
+    );
+    if (musicBtn && themeContainer && themeContainer.parentElement) {
+      musicBtn.style.position = "static";
+      musicBtn.style.right = "auto";
+      musicBtn.style.bottom = "auto";
+      musicBtn.style.left = "auto";
+      musicBtn.style.top = "auto";
+      musicBtn.style.margin = "0";
+      musicBtn.style.zIndex = "auto";
+      musicBtn.style.transform = "none";
+      if (themeContainer.nextElementSibling !== musicBtn) {
+        themeContainer.insertAdjacentElement("afterend", musicBtn);
+      }
+      themeContainer.parentElement.style.display = "inline-flex";
+      themeContainer.parentElement.style.alignItems = "center";
+      themeContainer.parentElement.style.gap = "8px";
+    }
+  }
+
+  function revealClean() {
+    positionMusicImmediate();
+    document.documentElement.classList.remove("iadk-prepaint");
+    if (document.body) {
+      document.body.classList.add("iadk-ready");
+    }
+  }
+
+  var obs = new MutationObserver(function () {
+    positionMusicImmediate();
+  });
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      revealClean();
+      setTimeout(function () { obs.disconnect(); }, 1200);
+    });
+  } else {
+    revealClean();
+    setTimeout(function () { obs.disconnect(); }, 1200);
+  }
+  setTimeout(revealClean, 300);
+})();
+</script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -490,7 +631,7 @@
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
             <a href="#top" class="flex items-center gap-3 group">
                 <div class="flex h-9 w-9 items-center justify-center rounded-lg border b-strong bg-field overflow-hidden transition-colors">
-                    <img src="DK.jpg" alt="Logo Dunkora Solutions" class="h-full w-full object-contain">
+                    <img src="dunkora.jpg" alt="Logo Dunkora Solutions" class="h-full w-full object-contain">
                 </div>
                 <div class="leading-none">
                     <span class="block font-editorial text-lg font-bold tracking-[0.14em] t-primary">DUNKORA</span>
@@ -2864,7 +3005,7 @@
         box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.12) !important;
     }
 
-    /* Envoltura del logo DK.jpg con halo sutil y micro-interacción */
+    /* Envoltura del logo dunkora.jpg con halo sutil y micro-interacción */
     .mg-brand-wrap {
         display: inline-flex;
         align-items: center;
@@ -2971,7 +3112,7 @@
 
         headerEl.classList.add('mg-header-shell');
 
-        // 1. Verificar y estilizar el DK.jpg de la carpeta raíz
+        // 1. Verificar y estilizar el dunkora.jpg de la carpeta raíz
         const logoImg = headerEl.querySelector('img');
         const badgeWrap = logoImg ? logoImg.parentElement : headerEl.querySelector('.mg-logo-badge');
         if (badgeWrap) {
@@ -3078,53 +3219,316 @@
 })();
 </script>
 <!-- END DUNKORA MOTION HEADER SUITE -->
+<script src="./dunkora-index-ai.js"></script>`r`n<script id="iadk-move-music-header">
+(function () {
+  function relocateMusicBtn() {
+    const themeBtn = Array.from(document.querySelectorAll("header button, nav button, a, div, span")).find(
+      (el) => el.children.length === 0 && /tema\s*blanco/i.test((el.textContent || "").trim())
+    );
+    const themeContainer = themeBtn ? (themeBtn.closest("button, a") || themeBtn) : null;
+
+    const musicBtn = Array.from(document.querySelectorAll("button, [role='button']")).find(
+      (el) => /m[úu]sica/i.test((el.textContent || "").trim()) && !el.closest("#ia-dunkora-drawer")
+    );
+
+    if (musicBtn && themeContainer && themeContainer.parentElement) {
+      if (musicBtn.dataset.iadkMoved !== "1") {
+        musicBtn.dataset.iadkMoved = "1";
+        musicBtn.style.position = "static";
+        musicBtn.style.right = "auto";
+        musicBtn.style.bottom = "auto";
+        musicBtn.style.left = "auto";
+        musicBtn.style.top = "auto";
+        musicBtn.style.margin = "0";
+        musicBtn.style.zIndex = "auto";
+        musicBtn.style.transform = "none";
+        themeContainer.insertAdjacentElement("afterend", musicBtn);
+        if (themeContainer.parentElement) {
+          themeContainer.parentElement.style.display = "inline-flex";
+          themeContainer.parentElement.style.alignItems = "center";
+          themeContainer.parentElement.style.gap = "8px";
+        }
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", relocateMusicBtn);
+  } else {
+    relocateMusicBtn();
+  }
+  setTimeout(relocateMusicBtn, 400);
+})();
+</script>
+<script id="iadk-dunkora-circle-logo">
+(function () {
+  function clearParentBox(el) {
+    if (!el || el.id === "iadk-header-brand-circle") return;
+    el.style.background = "transparent";
+    el.style.backgroundColor = "transparent";
+    el.style.border = "none";
+    el.style.boxShadow = "none";
+    el.style.outline = "none";
+  }
+
+  function makeCircleBadge() {
+    const wrap = document.createElement("span");
+    wrap.id = "iadk-header-brand-circle";
+    wrap.className = "iadk-brand-circle-badge";
+    wrap.style.cssText = [
+      "display:inline-flex",
+      "align-items:center",
+      "justify-content:center",
+      "width:40px",
+      "height:40px",
+      "min-width:40px",
+      "min-height:40px",
+      "border-radius:50%",
+      "background:#ffffff",
+      "border:1px solid rgba(15,23,42,0.12)",
+      "box-shadow:0 6px 16px rgba(15,23,42,0.16)",
+      "overflow:hidden",
+      "padding:2px",
+      "box-sizing:border-box",
+      "flex-shrink:0"
+    ].join(";");
+
+    const img = document.createElement("img");
+    img.src = "./dunkora.jpg";
+    img.alt = "Dunkora Solutions";
+    img.style.cssText = [
+      "width:100%",
+      "height:100%",
+      "object-fit:contain",
+      "display:block",
+      "border-radius:50%",
+      "transform:scale(1.22)",
+      "transform-origin:center center",
+      "background:transparent"
+    ].join(";");
+
+    wrap.appendChild(img);
+    return wrap;
+  }
+
+  function applyBrandLogosEverywhere() {
+    const scopeRoot = document.querySelector("header") || document.querySelector("nav") || document.body;
+    if (!scopeRoot) return;
+
+    const existingBadges = Array.from(document.querySelectorAll(".iadk-brand-circle-badge"));
+    if (existingBadges.length > 0) {
+      existingBadges.forEach((badge) => {
+        badge.style.padding = "2px";
+        badge.style.background = "#ffffff";
+        badge.style.borderRadius = "50%";
+        clearParentBox(badge.parentElement);
+        const im = badge.querySelector("img");
+        if (im) {
+          im.src = "./dunkora.jpg";
+          im.style.transform = "scale(1.22)";
+          im.style.transformOrigin = "center center";
+        }
+      });
+      return;
+    }
+
+    const searchAreas = Array.from(new Set([
+      ...Array.from(document.querySelectorAll("header, nav")),
+      ...Array.from(document.querySelectorAll("form, [class*='login' i], [class*='auth' i], [id*='login' i], [id*='auth' i], [class*='panel' i]")).filter((el) => {
+        const r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+        return r && r.width > 0 && r.height > 0 && r.width < 900 && r.height < 900;
+      })
+    ]));
+
+    for (const area of searchAreas) {
+      const candidates = Array.from(area.querySelectorAll("a, button, div, span, img, svg"));
+      for (const el of candidates) {
+        if (el.closest("#ia-dunkora-fab, #ia-dunkora-drawer, .iadk-brand-circle-badge")) continue;
+        if (el.closest("button")?.textContent?.match(/tema\s*blanco|m[úu]sica/i)) continue;
+
+        const txt = (el.textContent || "").trim();
+        const hasImg = el.tagName === "IMG" || Boolean(el.querySelector && el.querySelector("img"));
+        const hasSvg = el.tagName === "SVG" || Boolean(el.querySelector && el.querySelector("svg"));
+        const rect = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+        const isIconBox = rect && rect.width >= 20 && rect.width <= 96 && rect.height >= 20 && rect.height <= 96;
+
+        if ((txt === "DK" || hasImg || hasSvg) && isIconBox && el.children.length <= 2) {
+          const badge = makeCircleBadge();
+          if (el.tagName === "IMG" || el.tagName === "SVG") {
+            const parent = el.parentElement;
+            el.replaceWith(badge);
+            clearParentBox(parent);
+          } else {
+            clearParentBox(el);
+            el.innerHTML = "";
+            el.appendChild(badge);
+          }
+          break;
+        }
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", applyBrandLogosEverywhere);
+  } else {
+    applyBrandLogosEverywhere();
+  }
+  setTimeout(applyBrandLogosEverywhere, 300);
+  setTimeout(applyBrandLogosEverywhere, 900);
+})();
+</script>
+<style id="iadk-logo-clean-guard">
+  .iadk-brand-circle-badge,
+  .iadk-panel-circle-logo,
+  .iadk-login-circle-logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    border: 1.5px solid rgba(15, 23, 42, 0.16) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35) !important;
+    outline: none !important;
+    overflow: hidden !important;
+    padding: 2px !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+  }
+  .iadk-brand-circle-badge img,
+  .iadk-panel-circle-logo img,
+  .iadk-login-circle-logo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    display: block !important;
+    border-radius: 50% !important;
+    transform: scale(1.22) !important;
+    transform-origin: center center !important;
+    background: transparent !important;
+  }
+</style>
+<script id="iadk-logo-clean-script">
+(function () {
+  function fixBrokenLogoRefs() {
+    var imgs = document.querySelectorAll("img");
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      var src = im.getAttribute("src") || "";
+      if (/dk\.jpg/i.test(src)) {
+        im.setAttribute("src", "./dunkora.jpg");
+      }
+    }
+    var badges = document.querySelectorAll(".iadk-brand-circle-badge, .iadk-panel-circle-logo, .iadk-login-circle-logo");
+    for (var j = 0; j < badges.length; j++) {
+      var b = badges[j];
+      var parent = b.parentElement;
+      if (parent && !/button/i.test(parent.tagName)) {
+        parent.style.background = "transparent";
+        parent.style.backgroundColor = "transparent";
+        parent.style.border = "none";
+        parent.style.boxShadow = "none";
+        parent.style.outline = "none";
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", fixBrokenLogoRefs);
+  } else {
+    fixBrokenLogoRefs();
+  }
+  setTimeout(fixBrokenLogoRefs, 400);
+})();
+</script>
+<style id="iadk-card-dk-style">
+  .iadk-card-circle-dk {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(15, 23, 42, 0.16) !important;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35) !important;
+    overflow: hidden !important;
+    padding: 1px !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+  }
+  .iadk-card-circle-dk img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    display: block !important;
+    border-radius: 50% !important;
+    transform: scale(1.22) !important;
+    transform-origin: center center !important;
+  }
+</style>
+<script id="iadk-card-dk-script">
+(function () {
+  var lock = false;
+
+  function swapCardDk() {
+    if (lock) return;
+    lock = true;
+    try {
+      var els = document.querySelectorAll("div, span, a, img, svg");
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (!el || !el.isConnected) continue;
+        if (el.closest("header, nav, #ia-dunkora-fab, #ia-dunkora-drawer, .iadk-brand-circle-badge, .iadk-card-circle-dk")) continue;
+
+        var txt = (el.textContent || "").trim();
+        var hasGraphic = el.tagName === "IMG" || el.tagName === "SVG" || Boolean(el.querySelector && el.querySelector("img, svg"));
+        var r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+        var smallBox = r && r.width >= 16 && r.width <= 48 && r.height >= 16 && r.height <= 48;
+
+        if (smallBox && (txt === "DK" || hasGraphic) && el.children.length <= 2) {
+          var badge = document.createElement("span");
+          badge.className = "iadk-card-circle-dk";
+          var img = document.createElement("img");
+          img.src = "./dunkora.jpg";
+          img.alt = "Dunkora Solutions";
+          badge.appendChild(img);
+
+          if (el.tagName === "IMG" || el.tagName === "SVG") {
+            var p = el.parentElement;
+            el.replaceWith(badge);
+            if (p && !p.classList.contains("iadk-card-circle-dk")) {
+              p.style.background = "transparent";
+              p.style.border = "none";
+              p.style.boxShadow = "none";
+            }
+          } else {
+            el.style.background = "transparent";
+            el.style.border = "none";
+            el.style.boxShadow = "none";
+            el.innerHTML = "";
+            el.appendChild(badge);
+          }
+        }
+      }
+    } finally {
+      lock = false;
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(swapCardDk, 120); });
+  } else {
+    setTimeout(swapCardDk, 120);
+  }
+  setTimeout(swapCardDk, 600);
+})();
+</script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
