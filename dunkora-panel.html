@@ -131,6 +131,77 @@
             }
         }
     </style>
+<script id="iadk-tab-favicon">
+(function () {
+  function setFaviconDirect() {
+    var links = document.querySelectorAll("link[rel~='icon'], link[rel='shortcut icon'], link[rel='apple-touch-icon']");
+    links.forEach(function (el) { el.remove(); });
+    var link = document.createElement("link");
+    link.rel = "icon";
+    link.type = "image/jpeg";
+    link.href = "./dunkora.jpg?v=dk2";
+    document.head.appendChild(link);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setFaviconDirect);
+  } else {
+    setFaviconDirect();
+  }
+})();
+</script>
+<style id="iadk-mobile-pro-style">
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (max-width: 768px) {
+    header, header > div, nav, nav > div {
+      max-width: 100%;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .iadk-brand-circle-badge,
+    .iadk-panel-circle-logo,
+    .iadk-login-circle-logo {
+      width: 36px !important;
+      height: 36px !important;
+      min-width: 36px !important;
+      min-height: 36px !important;
+    }
+
+    #ia-dunkora-fab {
+      right: 14px !important;
+      bottom: 14px !important;
+    }
+
+    #ia-dunkora-drawer {
+      width: calc(100vw - 24px) !important;
+      max-width: 420px !important;
+      height: min(560px, calc(100dvh - 88px)) !important;
+      right: 12px !important;
+      bottom: 12px !important;
+      border-radius: 22px !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    header button, header a[role="button"], nav button {
+      font-size: 12px !important;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+    }
+
+    #ia-dunkora-drawer {
+      width: calc(100vw - 16px) !important;
+      height: min(540px, calc(100dvh - 76px)) !important;
+      right: 8px !important;
+      bottom: 8px !important;
+    }
+  }
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -1820,5 +1891,275 @@
             iniciarEscuchasNube();
         });
     </script>
+<script src="./dunkora-panel-ai.js"></script>
+<style id="iadk-logo-clean-guard">
+  .iadk-brand-circle-badge,
+  .iadk-panel-circle-logo,
+  .iadk-login-circle-logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    border: 1.5px solid rgba(15, 23, 42, 0.16) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35) !important;
+    outline: none !important;
+    overflow: hidden !important;
+    padding: 2px !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+  }
+  .iadk-brand-circle-badge img,
+  .iadk-panel-circle-logo img,
+  .iadk-login-circle-logo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    display: block !important;
+    border-radius: 50% !important;
+    transform: scale(1.22) !important;
+    transform-origin: center center !important;
+    background: transparent !important;
+  }
+</style>
+<script id="iadk-logo-clean-script">
+(function () {
+  function fixBrokenLogoRefs() {
+    var imgs = document.querySelectorAll("img");
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      var src = im.getAttribute("src") || "";
+      if (/dk\.jpg/i.test(src)) {
+        im.setAttribute("src", "./dunkora.jpg");
+      }
+    }
+    var badges = document.querySelectorAll(".iadk-brand-circle-badge, .iadk-panel-circle-logo, .iadk-login-circle-logo");
+    for (var j = 0; j < badges.length; j++) {
+      var b = badges[j];
+      var parent = b.parentElement;
+      if (parent && !/button/i.test(parent.tagName)) {
+        parent.style.background = "transparent";
+        parent.style.backgroundColor = "transparent";
+        parent.style.border = "none";
+        parent.style.boxShadow = "none";
+        parent.style.outline = "none";
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", fixBrokenLogoRefs);
+  } else {
+    fixBrokenLogoRefs();
+  }
+  setTimeout(fixBrokenLogoRefs, 400);
+})();
+</script>
+<style id="iadk-brand-logo-exact-style">
+  [data-brand-logo] {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    border: 1.5px solid rgba(15, 23, 42, 0.16) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4) !important;
+    padding: 2px !important;
+    overflow: hidden !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+  }
+  [data-brand-logo] img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    display: block !important;
+    border-radius: 50% !important;
+    transform: scale(1.22) !important;
+    transform-origin: center center !important;
+  }
+</style>
+<script id="iadk-brand-logo-exact-script">
+(function () {
+  function paintBrandSlots() {
+    var slots = document.querySelectorAll("[data-brand-logo]");
+    for (var i = 0; i < slots.length; i++) {
+      var slot = slots[i];
+      var existing = slot.querySelector("img[data-iadk-dk='1']");
+      if (!existing) {
+        slot.innerHTML = '<img data-iadk-dk="1" src="./dunkora.jpg" alt="Dunkora Solutions">';
+      } else if (existing.getAttribute("src") !== "./dunkora.jpg") {
+        existing.setAttribute("src", "./dunkora.jpg");
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", paintBrandSlots);
+  } else {
+    paintBrandSlots();
+  }
+  setTimeout(paintBrandSlots, 120);
+  setTimeout(paintBrandSlots, 450);
+  document.addEventListener("click", function () { setTimeout(paintBrandSlots, 60); });
+})();
+</script>
+<script id="iadk-firestore-global-sync" type="module">
+  import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+  import { getFirestore, doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+  import { getDatabase, ref, set } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js';
+
+  const cfg = {
+    apiKey: "AIzaSyAC0Pb5I6bXhX5t3CL-w7VRsTFu8njtIZg",
+    authDomain: "dunkora-solutions.firebaseapp.com",
+    databaseURL: "https://dunkora-solutions-default-rtdb.firebaseio.com",
+    projectId: "dunkora-solutions",
+    storageBucket: "dunkora-solutions.firebasestorage.app",
+    messagingSenderId: "584762226406",
+    appId: "1:584762226406:web:f7f1d7ebf172945a10ed27"
+  };
+
+  const app = getApps().length ? getApps()[0] : initializeApp(cfg);
+  const db = getFirestore(app);
+  const rtdb = getDatabase(app);
+  const PANEL_KEY = "dunkora_solutions_protocolo_v1";
+
+  async function publishGlobalAiConfig() {
+    try {
+      const rulesEl = document.getElementById("iadkRulesInput");
+      const raw = localStorage.getItem(PANEL_KEY);
+      if (!raw && !rulesEl) return;
+      const parsed = raw ? JSON.parse(raw) : {};
+      parsed.info = parsed.info || {};
+      if (rulesEl) {
+        parsed.info.groqRules = String(rulesEl.value || "");
+        localStorage.setItem(PANEL_KEY, JSON.stringify(parsed));
+      }
+      const info = parsed.info || {};
+      const payload = {
+        groqModel: String(info.groqModel || "openai/gpt-oss-120b").trim(),
+        groqAvailableModels: Array.isArray(info.groqAvailableModels) ? info.groqAvailableModels : [],
+        groqMemory: String(info.groqMemory || ""),
+        groqRules: String(info.groqRules || ""),
+        groqMemoryBase: String(info.groqMemoryBase || ""),
+        groqExtraKnowledge: String(info.groqExtraKnowledge || ""),
+        groqSyncCatalog: info.groqSyncCatalog !== false,
+        updatedAtMs: Date.now()
+      };
+      await Promise.allSettled([
+        setDoc(doc(db, "config", "ia_dunkora"), { ...payload, updatedAt: serverTimestamp() }, { merge: true }),
+        set(ref(rtdb, "config/ia_dunkora"), payload)
+      ]);
+    } catch (e) {
+      console.error("Error publicando config global IA:", e);
+    }
+  }
+
+  document.addEventListener("click", function (ev) {
+    const btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+    if (!btn) return;
+    if (/guardar\s+integraci[oó]n|actualizar.*modelos/i.test(btn.textContent || "")) {
+      setTimeout(publishGlobalAiConfig, 250);
+    }
+  });
+</script>
+<!-- REGLAS_IA_DUNKORA_START -->
+<script>
+(function () {
+  const PANEL_KEY = "dunkora_solutions_protocolo_v1";
+
+  function mountRulesInsideCard() {
+    if (document.getElementById("iadkRulesInput")) return;
+
+    // Buscar el textarea de memoria que contiene el texto actual de IA Dunkora
+    const textareas = Array.from(document.querySelectorAll("textarea"));
+    const memTextarea = textareas.find(t =>
+      /dunkora|cuellos de botella|Escribe aquí cualquier información/i.test((t.value || "") + " " + (t.placeholder || "") + " " + (t.id || ""))
+    );
+    if (!memTextarea || !memTextarea.parentElement) return;
+
+    const parent = memTextarea.parentElement;
+
+    // Clonar la etiqueta visual del campo superior si existe
+    const prevLabel = memTextarea.previousElementSibling;
+    const label = document.createElement("label");
+    label.htmlFor = "iadkRulesInput";
+    label.textContent = "Reglas de comportamiento (lo que pides que haga la IA al responder)";
+    if (prevLabel && prevLabel.className) {
+      label.className = prevLabel.className;
+    }
+    label.style.display = "block";
+    label.style.marginTop = "16px";
+    label.style.marginBottom = "8px";
+
+    const rulesTextarea = document.createElement("textarea");
+    rulesTextarea.id = "iadkRulesInput";
+    rulesTextarea.rows = 4;
+    if (memTextarea.className) {
+      rulesTextarea.className = memTextarea.className;
+    }
+    rulesTextarea.style.width = "100%";
+    rulesTextarea.style.boxSizing = "border-box";
+    rulesTextarea.style.marginTop = "4px";
+    rulesTextarea.placeholder = "Ejemplo: Responde primero y directo a lo que se pregunta, en primera persona plural como Dunkora Solutions, sin rodeos ni pedir datos si no los solicitan.";
+
+    // Insertar justo debajo del textarea de Memoria e Integración (dentro de la misma tarjeta y arriba del checkbox)
+    memTextarea.insertAdjacentElement("afterend", label);
+    label.insertAdjacentElement("afterend", rulesTextarea);
+
+    function loadRulesFromStorage() {
+      try {
+        const raw = localStorage.getItem(PANEL_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        const val = parsed?.info?.groqRules || "";
+        if (document.activeElement !== rulesTextarea && rulesTextarea.value !== val) {
+          rulesTextarea.value = val;
+        }
+      } catch (_e) {}
+    }
+
+    function saveRulesToStorage() {
+      try {
+        const raw = localStorage.getItem(PANEL_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        parsed.info = parsed.info || {};
+        parsed.info.groqRules = String(rulesTextarea.value || "");
+        localStorage.setItem(PANEL_KEY, JSON.stringify(parsed));
+      } catch (_e) {}
+    }
+
+    loadRulesFromStorage();
+    setTimeout(loadRulesFromStorage, 350);
+    rulesTextarea.addEventListener("input", saveRulesToStorage);
+    rulesTextarea.addEventListener("change", saveRulesToStorage);
+
+    document.addEventListener("click", function (ev) {
+      const btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+      if (!btn) return;
+      if (/guardar\s+integraci[oó]n|actualizar.*modelos/i.test(btn.textContent || "")) {
+        saveRulesToStorage();
+      }
+    }, true);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountRulesInsideCard);
+  } else {
+    mountRulesInsideCard();
+  }
+  setTimeout(mountRulesInsideCard, 300);
+  setTimeout(mountRulesInsideCard, 900);
+})();
+</script>
+<!-- REGLAS_IA_DUNKORA_END -->
 </body>
 </html>
