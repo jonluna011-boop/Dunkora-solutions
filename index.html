@@ -458,7 +458,7 @@
         .mg-scramble-ready {
             cursor: default;
         }
-        @media (max-width: 768px) {
+      @media (max-width: 768px) {
   header {
     display: flex;
     flex-wrap: wrap;
@@ -469,11 +469,13 @@
     transition: transform 0.25s ease;
     will-change: transform;
   }
-header > button:last-of-type,
-header .menu-btn,
-header .hamburger {
-  margin-left: auto;
-}
+
+  header > button:last-of-type,
+  header .menu-btn,
+  header .hamburger {
+    margin-left: auto;
+  }
+
   header button {
     white-space: nowrap;
     font-size: 12px;
@@ -486,9 +488,7 @@ header .hamburger {
   header.is-hidden {
     transform: translateY(-100%);
   }
-           header nav,
-  header .nav-menu,
-  header .mobile-menu,
+
   [id*="mobile-menu"],
   [class*="mobile-menu"] {
     width: 100% !important;
@@ -499,12 +499,8 @@ header .hamburger {
     background: var(--bg-header, #010918) !important;
     border: none !important;
     box-shadow: none !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
   }
 }
-    </style>
 <style id="iadk-fast-render">
   section:not(:first-of-type), footer {
     content-visibility: auto;
