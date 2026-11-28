@@ -486,18 +486,22 @@ header .hamburger {
   header.is-hidden {
     transform: translateY(-100%);
   }
-            header nav,
+           header nav,
   header .nav-menu,
   header .mobile-menu,
   [id*="mobile-menu"],
   [class*="mobile-menu"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     background: var(--bg-header, #010918) !important;
     border: none !important;
     box-shadow: none !important;
-    text-align: right !important;
-    align-items: flex-end !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
   }
 
   header nav a,
@@ -505,7 +509,10 @@ header .hamburger {
   header .mobile-menu a,
   [id*="mobile-menu"] a,
   [class*="mobile-menu"] a {
+    width: 100% !important;
+    box-sizing: border-box !important;
     text-align: right !important;
+    padding-right: 4px !important;
   }
 }
     </style>
