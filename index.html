@@ -458,6 +458,43 @@
         .mg-scramble-ready {
             cursor: default;
         }
+        @media (max-width: 768px) {
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 10px 14px;
+    transition: transform 0.25s ease;
+    will-change: transform;
+  }
+
+  header > div:last-child,
+  .header-right,
+  .header-controls,
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  header button {
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  header.hide,
+  header.hidden,
+  header.header-hidden,
+  header.is-hidden {
+    transform: translateY(-100%);
+  }
+}
     </style>
 <style id="iadk-fast-render">
   section:not(:first-of-type), footer {
